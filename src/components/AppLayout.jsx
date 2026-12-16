@@ -1,17 +1,19 @@
 import { Outlet } from "react-router-dom";
 import { AppNavbar } from "./AppNavbar";
+import AppFooter from "./AppFooter";
 
 export function AppLayout() {
-    
   return (
-    <>
+    <div className="d-flex flex-column min-vh-100">
+
       <AppNavbar />
-      <main className="container py-4 flex-grow-1">
+
+      <main className="container flex-grow-1 py-4">
         <Outlet />
       </main>
-      <footer className="text-center py-4 border-top">
-        Kira Shop · San José, Costa Rica
-      </footer>
-    </>
+
+      <AppFooter />
+
+    </div>
   );
 }
