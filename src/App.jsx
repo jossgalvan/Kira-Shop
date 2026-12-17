@@ -7,6 +7,7 @@ import { AdminPage } from "./pages/AdminPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RegisterPage } from "./features/auth/RegisterPage";
 import { ProductsPage } from "./features/products/ProductsPage";
+import { ProductDetailPage } from "./features/catalog/ProductDetailPage";
 
 export function App() {
     
@@ -15,6 +16,7 @@ export function App() {
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="/producto/:id" element={<ProductDetailPage />} />
           <Route path="/ingresar" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
           <Route

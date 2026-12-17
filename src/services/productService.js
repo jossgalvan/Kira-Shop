@@ -4,8 +4,10 @@ import {
   deleteDoc,
   doc,
   onSnapshot,
+  query,
   serverTimestamp,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { db } from "../lib/firebase";
 
@@ -20,6 +22,22 @@ const toList = (snapshot) =>
 // Escuchan los cambios en tiempo real. Devuelven la función para dejar de escuchar.
 export const watchProducts = (onData, onError) =>
   onSnapshot(productsRef, (snapshot) => onData(toList(snapshot)), onError);
+
+// Solo los productos visibles: es lo que puede ver un cliente.
+export const watchCatalog = (onData, onError) =>
+  onSnapshot(
+    query(productsRef, where("activo", "==", true)),
+    (snapshot) => onData(toList(snapshot)),
+    onError,
+  );
+
+// Un solo producto. Entrega null si no existe.
+export const watchProduct = (id, onData, onError) =>
+  onSnapshot(
+    doc(db, "productos", id),
+    (item) => onData(item.exists() ? { id: item.id, ...item.data() } : null),
+    onError,
+  );
 
 export const watchCategories = (onData, onError) =>
   onSnapshot(categoriesRef, (snapshot) => onData(toList(snapshot)), onError);

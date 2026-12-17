@@ -64,3 +64,34 @@ body {
 a {
     color: #79436e
 }
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff
+}
+
+.product-image-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #925c89
+}
+
+.product-card {
+    transition: box-shadow .15s
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 25px #24212a1f
+}
+
+.product-description {
+    white-space: pre-line
+}
+
+#catalogo {
+    scroll-margin-top: 4rem
+}

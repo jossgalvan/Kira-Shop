@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
 import { ProductForm } from "./ProductForm";
 import { confirmDelete, showError, showSuccess } from "../../lib/alert";
+import { formatPrice } from "../../lib/format";
 import {
   createCategory,
   createProduct,
@@ -13,12 +14,6 @@ import {
 } from "../../services/productService";
 
 const initialCategories = ["Figuras", "Coleccionables", "Accesorios"];
-
-const formatPrice = (value) =>
-  `₡${value.toLocaleString("es-CR", {
-    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-    maximumFractionDigits: 2,
-  })}`;
 
 export function ProductsPage() {
 

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { Catalog } from "../features/catalog/Catalog";
 
 export function HomePage() {
 
@@ -17,23 +18,7 @@ export function HomePage() {
           Explorar tienda
         </a>
       </section>
-      <section id="catalogo" className="py-5">
-        <h2>Categorías</h2>
-        <p className="text-secondary">
-          Una muestra de las secciones que tendrá nuestra tienda.
-        </p>
-        <div className="row g-3">
-          {["Figuras", "Coleccionables", "Accesorios"].map((name, i) => (
-            <div className="col-md-4" key={name}>
-              <div className="card category p-4">
-                <div className="category-icon">{["✦", "◇", "☆"][i]}</div>
-                <h3 className="h5">{name}</h3>
-                <small>Próximamente</small>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Catalog />
       <section className="p-4 bg-white rounded-3">
         <h2 className="h4">
           {user ? "Bienvenido a Kira Shop" : "Forma parte de Kira Shop"}
