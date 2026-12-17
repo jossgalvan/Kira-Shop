@@ -6,6 +6,7 @@ import { CustomerPage } from "./pages/CustomerPage";
 import { AdminPage } from "./pages/AdminPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RegisterPage } from "./features/auth/RegisterPage";
+import { ProductsPage } from "./features/products/ProductsPage";
 
 export function App() {
     
@@ -29,6 +30,14 @@ export function App() {
             element={
               <ProtectedRoute role="admin">
                 <AdminPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/productos"
+            element={
+              <ProtectedRoute role="admin">
+                <ProductsPage />
               </ProtectedRoute>
             }
           />

@@ -1,6 +1,22 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
+
+  function isAdmin() {
+   return request.auth != null
+    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+  }
+
+  function validProduct(data) {
+   return data.nombre is string && data.nombre.size() > 0 && data.nombre.size() <= 100
+    && data.categoriaId is string && data.categoriaId.size() > 0
+    && data.descripcion is string && data.descripcion.size() <= 2000
+    && data.imagen is string && data.imagen.size() <= 500
+    && data.precio is number && data.precio > 0
+    && data.stock is int && data.stock >= 0
+    && data.activo is bool;
+  }
+
   match /users/{uid} {
    allow read: if request.auth != null && request.auth.uid == uid;
    allow create: if request.auth != null && request.auth.uid == uid
@@ -9,6 +25,21 @@ service cloud.firestore {
     && request.resource.data.name is string
     && request.resource.data.email == request.auth.token.email;
    allow update, delete: if false;
+  }
+
+  match /categorias/{id} {
+   allow read: if true;
+   allow create, update: if isAdmin()
+    && request.resource.data.nombre is string
+    && request.resource.data.nombre.size() > 0
+    && request.resource.data.nombre.size() <= 100;
+   allow delete: if isAdmin();
+  }
+
+  match /productos/{id} {
+   allow read: if isAdmin() || resource.data.activo == true;
+   allow create, update: if isAdmin() && validProduct(request.resource.data);
+   allow delete: if isAdmin();
   }
  }
 }
