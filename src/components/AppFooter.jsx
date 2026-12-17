@@ -11,8 +11,8 @@ export default function AppFooter() {
           <div className="col-md-4 mb-3">
             <h5>Kira Shop</h5>
             <p>
-              Tu tienda de figuras coleccionables,
-              anime, manga, accesorios y entretenimiento.
+              El lugar ideal para coleccionistas y apasionados
+              de los Funko Pop, TCG y Beyblade X.
             </p>
           </div>
 
@@ -22,7 +22,7 @@ export default function AppFooter() {
 
             <p>
               <i className="bi bi-geo-alt me-2"></i>
-              San José Centro, Barrio Chino, Costa Rica
+              San José Centro, Barrio Chino, Costa Rica. Plaza Boulevard, 2do piso, local 21.
             </p>
 
             <p>
